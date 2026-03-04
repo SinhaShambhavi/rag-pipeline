@@ -1,0 +1,17 @@
+Introduction to RAG Pipelines
+
+A Retrieval-Augmented Generation (RAG) pipeline is a technique that combines information retrieval with language model generation. Instead of relying solely on the knowledge baked into a language model during training, RAG retrieves relevant documents from a knowledge base at query time and uses them as context when generating an answer.
+
+How it works:
+1. Documents are ingested and split into chunks.
+2. Each chunk is converted into a vector embedding and stored in a vector database.
+3. When a user asks a question, the question is embedded and the most similar chunks are retrieved.
+4. The retrieved chunks are passed as context to a language model, which generates a grounded answer.
+
+Benefits of RAG:
+- Reduces hallucinations by grounding responses in real documents.
+- Allows the system to use up-to-date information without retraining.
+- Makes it easy to add new knowledge by simply ingesting new documents.
+- Provides traceability — answers can be traced back to source documents.
+
+This pipeline uses ChromaDB for vector storage and Anthropic Claude for generation.
